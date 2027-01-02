@@ -4,10 +4,9 @@ class Solution {
         int n = nums.length;
         Arrays.sort(nums);
         List<List<Integer>> ans = new ArrayList<>();
-        for(int i=0; i<n; i++){
-            if(i>0 && nums[i] == nums[i-1]){
+        for(int i=0; i<n-2; i++){
+            if(i > 0 && nums[i] == nums[i-1])
                 continue;
-            }
             int j = i + 1;
             int k = n - 1;
             while(j < k){
@@ -24,10 +23,10 @@ class Solution {
                     ans.add(temp);
                     j++;
                     k--;
-                    while(j < k && nums[j] == nums[j-1]){
+                    while(nums[j] == nums[j-1] && j < k){
                         j++;
                     }
-                    while(j < k && nums[k] == nums[k+1]){
+                    while(nums[k] == nums[k+1] && j < k){
                         k--;
                     }
                 }
